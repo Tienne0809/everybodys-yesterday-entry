@@ -2,8 +2,11 @@
 
 Writes the four-line game pitch to /output/entry.txt.
 Pure stdlib, no network, no reads outside this repository.
+
+The output path is configurable via --output (default /output/entry.txt).
 """
 
+import argparse
 import os
 
 ENTRY = (
@@ -21,8 +24,18 @@ ENTRY = (
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    parser = argparse.ArgumentParser(description="Write the pitch entry.")
+    parser.add_argument(
+        "--output",
+        default="/output/entry.txt",
+        help="Path to write the pitch to (default: /output/entry.txt)",
+    )
+    args = parser.parse_args()
+
+    out_dir = os.path.dirname(args.output)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+    with open(args.output, "w", encoding="utf-8") as f:
         f.write(ENTRY)
 
 
